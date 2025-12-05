@@ -3,6 +3,7 @@ import Scene from './components/VR/Scene';
 import CuratorChat from './components/AI/CuratorChat';
 import VideoPlayer from './components/LiveStream/VideoPlayer';
 import InfoModal from './components/UI/InfoModal';
+import SideMenu from './components/UI/SideMenu';
 import Button from './components/UI/Button';
 import { MOCK_GALLERY, MOCK_LIVE_STREAM } from './constants';
 import { Hotspot, Panorama } from './types';
@@ -14,6 +15,7 @@ const App: React.FC = () => {
   const [isLiveOpen, setIsLiveOpen] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [isInfoOpen, setIsInfoOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showUI, setShowUI] = useState(true);
 
   // Derived state
@@ -72,6 +74,7 @@ const App: React.FC = () => {
                <Button 
                 variant="secondary" 
                 size="sm" 
+                onClick={() => setIsMenuOpen(true)}
                 className="hidden md:flex shadow-lg border border-white/10"
                 icon={<Menu size={16} />}
               >
@@ -98,9 +101,11 @@ const App: React.FC = () => {
               <button 
                 className="flex flex-col items-center gap-1 text-gray-300 group"
                 onClick={() => {
-                   // Just a visual toggle for the demo
-                   const nextId = currentPanoramaId === 'pano-1' ? 'pano-2' : 'pano-1';
-                   setCurrentPanoramaId(nextId);
+                   // Cycle to next room
+                   const ids = MOCK_GALLERY.panoramas.map(p => p.id);
+                   const currentIndex = ids.indexOf(currentPanoramaId);
+                   const nextIndex = (currentIndex + 1) % ids.length;
+                   setCurrentPanoramaId(ids[nextIndex]);
                 }}
               >
                 <div className="p-3 rounded-xl bg-white/5 group-hover:bg-white/10 transition-colors">
@@ -147,6 +152,14 @@ const App: React.FC = () => {
         panorama={currentPanorama}
         isOpen={isInfoOpen}
         onClose={() => setIsInfoOpen(false)}
+      />
+
+      <SideMenu
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+        panoramas={MOCK_GALLERY.panoramas}
+        currentPanoramaId={currentPanoramaId}
+        onSelectPanorama={setCurrentPanoramaId}
       />
 
       <CuratorChat 
