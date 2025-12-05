@@ -1,0 +1,7 @@
+{
+  "name": "Lumina VR Gallery",
+  "description": "An immersive virtual gallery blending 360° panoramas with real-time live streams and an AI Curator.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
